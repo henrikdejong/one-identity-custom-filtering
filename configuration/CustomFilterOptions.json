@@ -1,0 +1,35 @@
+{
+  "Operator": "OR",
+  "Options": [
+  {
+    "Clause": "UID_PersonWantsOrg IN (SELECT pwo.UID_PersonWantsOrg FROM PersonWantsOrg pwo WHERE pwo.UID_PersonOrdered = %UserID%)",
+    "DisplayName": "Requests for me",
+    "ParameterValue": "myRequests"
+  },
+  {
+    "Clause": "UID_PersonWantsOrg IN (SELECT pwo.UID_PersonWantsOrg FROM PersonWantsOrg pwo WHERE pwo.UID_PersonInserted = %UserID%)",
+    "DisplayName": "Requested by me",
+    "ParameterValue": "requestedByMe"
+  },
+  {
+    "Clause": "UID_PersonWantsOrg IN (SELECT pwo.UID_PersonWantsOrg FROM PersonWantsOrg pwo WHERE pwo.UID_PersonOrdered = %UserID% AND pwo.OrderState IN (SELECT state.OrderState FROM QER_VPWOOrderState state WHERE state.IsAssigned = 1))",
+    "DisplayName": "My active products",
+    "ParameterValue": "myProducts"
+  },
+  {
+    "Clause": "UID_PersonWantsOrg IN (SELECT pwo.UID_PersonWantsOrg FROM PersonWantsOrg pwo INNER JOIN Person recipient ON recipient.UID_Person = pwo.UID_PersonOrdered WHERE recipient.UID_PersonHead = %UserID% AND recipient.UID_Person <> %UserID% AND pwo.OrderState IN (SELECT state.OrderState FROM QER_VPWOOrderState state WHERE state.IsAssigned = 1))",
+    "DisplayName": "My direct team's active products",
+    "ParameterValue": "myTeamsProducts"
+  },
+  {
+    "Clause": "UID_PersonWantsOrg IN (SELECT pwo.UID_PersonWantsOrg FROM PersonWantsOrg pwo WHERE (pwo.UID_PersonOrdered = %UserID% OR pwo.UID_PersonInserted = %UserID%) AND pwo.OrderState IN (SELECT state.OrderState FROM QER_VPWOOrderState state WHERE state.IsAssigned = 0 AND state.IsClosed = 0))",
+    "DisplayName": "My pending requests",
+    "ParameterValue": "myPendingRequests"
+  },
+  {
+    "Clause": "UID_PersonWantsOrg IN (SELECT pwo.UID_PersonWantsOrg FROM PersonWantsOrg pwo WHERE pwo.UID_PersonOrdered = %UserID% AND pwo.OrderState IN (SELECT state.OrderState FROM QER_VPWOOrderState state WHERE state.IsAssigned = 1) AND pwo.ValidUntil > GETUTCDATE() AND pwo.ValidUntil <= DATEADD(day, 30, GETUTCDATE()))",
+    "DisplayName": "My products expiring within 30 days",
+    "ParameterValue": "myExpiringProducts"
+  }
+  ]
+}

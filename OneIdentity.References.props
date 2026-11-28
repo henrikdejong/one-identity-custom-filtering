@@ -1,0 +1,16 @@
+<Project>
+  <PropertyGroup>
+    <OneIdentityInstallDir Condition="'$(OneIdentityInstallDir)' == ''">E:\One Identity\OneIM10</OneIdentityInstallDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <Reference Include="QBM.CompositionApi;QBM.CompositionApi.Server;QER.CompositionApi;QER.CompositionApi.Server.PlugIn;VI.Base;VI.DB;NLog;Microsoft.AspNetCore.SystemWebAdapters">
+      <HintPath>$(OneIdentityInstallDir)\%(Identity).dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+  <Target Name="ValidateOneIdentityReferences" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="'%(Reference.HintPath)' != '' and !Exists('%(Reference.HintPath)')"
+           Text="One Identity DLL not found: %(Reference.HintPath). Set OneIdentityInstallDir to your One Identity Manager 10 installation directory." />
+  </Target>
+</Project>

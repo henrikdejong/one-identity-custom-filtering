@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>CCC.CompositionApi.CustomFiltering</RootNamespace>
+    <AssemblyName>CCC.CustomFiltering.CompositionApi.Server.Plugin</AssemblyName>
+    <Version>4.3.0</Version>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <GenerateAssemblyDescriptionAttribute>false</GenerateAssemblyDescriptionAttribute>
+  </PropertyGroup>
+  <Import Project="OneIdentity.References.props" />
+  <ItemGroup>
+    <Compile Remove="tests\**\*.cs" />
+    <Compile Remove="Properties\AssemblyInfo.cs" />
+    <InternalsVisibleTo Include="CustomFiltering.Tests" />
+  </ItemGroup>
+</Project>

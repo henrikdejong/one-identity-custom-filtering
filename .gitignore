@@ -1,0 +1,23 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.sln.docstates
+
+# Local data and vendor template retained outside the public source tree.
+database/backups/
+Properties/AssemblyInfo.cs
+
+# Build artifacts, logs, credentials, and local settings.
+*.dll
+*.pdb
+*.log
+*.pfx
+*.p12
+*.snk
+.env
+.env.*
+!.env.example
+*.local.props
+TestResults/
