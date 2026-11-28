@@ -17,7 +17,7 @@ The repository does not install the table or grant permissions automatically. Ru
 
 ## Change the operator without replacing options
 
-In `Set-FilterOperator.sql`, set `@ExpectedDatabase`, `@Uid`, and `@Operator`. Run it against the intended database with `@Apply = 0` to inspect the proposed JSON. Set `@Apply = 1` only when ready to save. The script requires plugin version 4.1.0 or later.
+In `Set-FilterOperator.sql`, set `@ExpectedDatabase`, `@Uid`, and `@Operator`. Run it against the intended database with `@Apply = 0` to inspect the proposed JSON. Set `@Apply = 1` only when ready to save. The script requires plugin version 1.0.0 or later.
 
 ## Preview replacement of the example options
 

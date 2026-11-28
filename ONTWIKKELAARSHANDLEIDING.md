@@ -1,6 +1,6 @@
 # Custom Filtering — ontwikkelaarshandleiding
 
-Deze handleiding beschrijft de broncode van versie **4.3.0** van `CCC.CustomFiltering.CompositionApi.Server.Plugin`, gecontroleerd op 28 november 2026. De doelgroep is een ontwikkelaar die de plugin moet begrijpen, onderhouden, debuggen of uitbreiden.
+Deze handleiding beschrijft de broncode van versie **1.0.0** van `CCC.CustomFiltering.CompositionApi.Server.Plugin`, gecontroleerd op 28 november 2026. De doelgroep is een ontwikkelaar die de plugin moet begrijpen, onderhouden, debuggen of uitbreiden.
 
 De plugin voegt gebruikersafhankelijke filtergroepen toe aan bestaande leesendpoints van de One Identity Manager 10 Portal API. De configuratie staat in `CCC_CustomFilters` en wordt uitsluitend gelezen via de geauthenticeerde One Identity-sessie van het request. De huidige oplossing combineert `IDynamicFilter` met eigen integratie voor dynamische parameternamen, datamodelmetadata en caching.
 
@@ -849,7 +849,7 @@ De bestaande regressietests controleren veel randgevallen, maar vervangen geen c
 | Instelling | Waarde |
 | --- | --- |
 | Target framework | `net10.0` |
-| Huidige projectversie | `4.3.0` |
+| Huidige projectversie | `1.0.0` |
 | Assemblynaam | `CCC.CustomFiltering.CompositionApi.Server.Plugin` |
 | Root namespace | `CCC.CompositionApi.CustomFiltering` |
 | SDK-selectie | `global.json`: `10.0.100`, `rollForward: latestFeature`, geen prereleases |

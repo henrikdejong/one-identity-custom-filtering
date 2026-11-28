@@ -1,4 +1,4 @@
--- Requires plugin version 4.1.0 or newer. Deploy the DLL before applying this change.
+-- Requires plugin version 1.0.0 or newer. Deploy the DLL before applying this change.
 -- Choose OR (at least one selected option) or AND (all selected options).
 -- This preserves all existing options. No schema or permission changes.
 -- Preview by default; set @Apply = 1 to save the proposed configuration.

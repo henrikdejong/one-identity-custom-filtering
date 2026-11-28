@@ -29,7 +29,7 @@ deployment, configure the custom table and permissions described in the
 
 ## What the plugin does
 
-Version 4.3.0 for the One Identity Manager 10 Portal API. All data from
+Version 1.0.0 for the One Identity Manager 10 Portal API. All data from
 `CCC_CustomFilters` is read through the authenticated user's session:
 endpoint, parameter name, title, description, and options. The plugin does not
 use a service account to read this table and reads nothing from this table
@@ -147,7 +147,7 @@ The operator is configured **per filter record** in `CCC_Options`:
 - `OR`: a result satisfies at least one selected option.
 - `AND`: a result satisfies all selected options.
 
-Since version 4.1.2, the frontend shows the operator after the filter title,
+The frontend shows the operator after the filter title,
 for example `Custom Filters (OR)` or `Custom Filters (AND)`. The plugin adds
 this when the datamodel is requested, based on the operator in the
 visible filter record. After an operator change, the title is updated when
@@ -173,9 +173,9 @@ six existing options and `Operator: "OR"`. `database/Set-FilterOperator.sql`
 sets the operator of an existing record without replacing its options.
 The script requires `@ExpectedDatabase` and `@Uid` and defaults to preview mode
 (`@Apply = 0`). Choose `OR` or `AND` and set
-`@Apply = 1` to save, **after version 4.1.0 has been loaded**. Version 4.0.0
-cannot read the new object format. Subsequent operator changes do not
-require a restart.
+`@Apply = 1` to save, **after plugin version 1.0.0 or later has been loaded**.
+The plugin supports both the standalone JSON array and the object format
+with an explicit operator. Subsequent operator changes do not require a restart.
 
 In Designer, configure table, column, and any record-dependent
 read permissions for portal users/permission groups. This allows
@@ -267,7 +267,7 @@ causes an explicit error during route construction.
 
 ## Debugging and logging
 
-Since version 4.2.0, NLog uses the dedicated logger **`Custom Filtering`**, with the
+NLog uses the dedicated logger **`Custom Filtering`**, with the
 prefix `CustomFiltering:` in messages. The server determines the targets and
 log levels. The plugin does not change the NLog configuration. An existing rule
 for `name="*"` still includes this logger. A specific rule could be:
@@ -287,7 +287,7 @@ overlapping general rule is also active.
 | `Warn` | Rejected unknown or unavailable parameter/option. |
 | `Error` | Read, configuration, and clause errors, including the exception. |
 
-Since version 4.1.1, the Info entry `CustomFiltering: Final custom filter clause`
+The Info entry `CustomFiltering: Final custom filter clause`
 shows the exact clause returned as a `WhereClause` for that filter group.
 The entry includes the record, endpoint, URL parameter, selected options, and
 the `AND` or `OR` operator. The clause has already been assembled, and `%UserID%` has been
@@ -343,7 +343,7 @@ prove the effective permissions of an authenticated portal user.
 If needed, use `OneIdentityInstallDir` and `CUSTOM_FILTER_TEST_CONNECTION`
 as environment variables for the test tool. These are not plugin configuration.
 
-Version 4.3.0 was built and tested locally with .NET 10 and product DLLs
+Version 1.0.0 was built and tested locally with .NET 10 and product DLLs
 10.0.470.1340. The regression tests check, among other things, query construction,
 configuration reuse per session, and cache behavior. The optional
 database check was not rerun for this change.
