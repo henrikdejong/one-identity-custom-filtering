@@ -66,15 +66,13 @@ One Identity Custom Filtering/
   configuration/
     CustomFilterOptions.json   example configuration, not a runtime source
   database/
-    Set-FilterOperator.sql
-    Replace-CustomFilterOptions.sql
-    backups/                   local backups; excluded from Git
+    readme.md                  manual schema extension and configuration guide
   bin/ and obj/                build output
 ```
 
 The assembly has the module designation `CCC` in `Properties/PluginAssemblyInfo.cs`. `CustomFilterProvider` implements `IApiProviderFor<PortalApiProject>` and `IApiProvider`, which associates the code with the Portal API project. The production code uses the namespace `CCC.CompositionApi.CustomFiltering`.
 
-The JSON and SQL files are not automatically executed or read by the plugin. The empty directories `Custom Filtering` and `Resources`, if present, are not configuration sources either.
+The example JSON file is not automatically read by the plugin. The `database` folder contains only manual setup instructions. The empty directories `Custom Filtering` and `Resources`, if present, are not configuration sources either.
 
 ## 3. Architecture and responsibilities
 
@@ -678,11 +676,9 @@ Read permissions on the required columns must also be sufficient. Ordinary objec
 | File | Purpose and behavior |
 | --- | --- |
 | [CustomFilterOptions.json](configuration/CustomFilterOptions.json) | Example with six options: `myRequests`, `requestedByMe`, `myProducts`, `myTeamsProducts`, `myPendingRequests`, `myExpiringProducts`. Contains `Operator: "OR"`. Changing this file does not change runtime behavior. |
-| [Set-FilterOperator.sql](database/Set-FilterOperator.sql) | Changes the operator and preserves the options. Requires an explicit `@ExpectedDatabase` and `@Uid` for your environment. Preview by default with `@Apply = 0`; `@Apply = 1` writes. Check the target UID. |
-| [Replace-CustomFilterOptions.sql](database/Replace-CustomFilterOptions.sql) | Historical replacement script for six options in array format. Checks the database, target record, and original hash, and tests conditions using example identities. Defaults to preview (`@Apply = 0`); writing also requires the reviewed `@OriginalHash`. Not a generic migration script. |
-| `database/backups/CCC_CustomFilters.before-options-replacement.json` | Example location for local backups, excluded from this repository and not a runtime source. |
+| [readme.md](database/readme.md) | Manual instructions for creating `CCC_CustomFilters`, its columns and permissions, and configuration records. Includes an example and verification steps. This is the only file in the `database` folder. |
 
-None of these scripts are executed automatically by building, starting, or running ordinary regression tests.
+Create and maintain the extension through your One Identity administrative tools. The plugin does not create schema objects or write configuration. Keep database exports and backups outside the source repository.
 
 ## 12. Adding, changing, and removing filters live
 

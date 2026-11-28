@@ -7,13 +7,17 @@ and apply selections on the server using configurable AND/OR rules.
 - [Concept and business benefits](custom-filtering-overview.md)
 - [Development manual](developmentmanual.md)
 - [Dutch developer manual](ONTWIKKELAARSHANDLEIDING.md)
-- [Database setup and administration examples](database/README.md)
+- [Manual database extension](database/readme.md)
 - [Product dependencies and repository contents](DEPENDENCIES.md)
 
 ## Quick start
 
-You need the .NET 10 SDK and your own licensed One Identity Manager 10
-installation. Product DLLs are not included in this repository.
+Download the compiled plugin DLL from [release v1.0.0](https://github.com/henrikdejong/one-identity-custom-filtering/releases/tag/v1.0.0).
+It requires your own licensed One Identity Manager 10 installation; product DLLs
+are supplied by the API Server. Follow the [manual database extension guide](database/readme.md)
+and the deployment section below.
+
+To build from source instead, also install the .NET 10 SDK:
 
 ```powershell
 git clone https://github.com/henrikdejong/one-identity-custom-filtering.git
@@ -25,7 +29,7 @@ dotnet run --project .\tests\CustomFiltering.Tests.csproj -c Release --no-build
 
 The default regression suite does not access your live database. Before
 deployment, configure the custom table and permissions described in the
-[database guide](database/README.md), then follow the deployment section below.
+[database guide](database/readme.md), then follow the deployment section below.
 
 ## What the plugin does
 
@@ -168,14 +172,13 @@ but multiple options can be checked within it. A request looks like this:
 /portal/itshop/requests?custom_filter=myRequests,requestedByMe
 ```
 
-`configuration/CustomFilterOptions.json` contains the complete example with the
-six existing options and `Operator: "OR"`. `database/Set-FilterOperator.sql`
-sets the operator of an existing record without replacing its options.
-The script requires `@ExpectedDatabase` and `@Uid` and defaults to preview mode
-(`@Apply = 0`). Choose `OR` or `AND` and set
-`@Apply = 1` to save, **after plugin version 1.0.0 or later has been loaded**.
-The plugin supports both the standalone JSON array and the object format
-with an explicit operator. Subsequent operator changes do not require a restart.
+`configuration/CustomFilterOptions.json` contains the complete example with
+six options and `Operator: "OR"`. To change the operator, edit `Operator` in
+the record's `CCC_Options` JSON through your One Identity administrative tools,
+preserving the `Options` array. Follow the [manual database extension guide](database/readme.md)
+to create the table, permissions, and records. The plugin supports both the
+standalone JSON array and the object format with an explicit operator.
+Subsequent operator changes do not require a restart.
 
 In Designer, configure table, column, and any record-dependent
 read permissions for portal users/permission groups. This allows
@@ -351,6 +354,6 @@ This repository does not deploy to IIS or modify database data or
 permissions automatically. After deployment, check with two actual
 portal users who have different record read permissions.
 
-The existing six options and the earlier update script remain available in
-`configuration/CustomFilterOptions.json` and `database/Replace-CustomFilterOptions.sql`.
-These are reference/administration files; the plugin reads the database.
+The six example options are available in `configuration/CustomFilterOptions.json`.
+The `database` folder contains only the [manual setup guide](database/readme.md).
+The plugin reads configuration records from the database, not from example files.

@@ -66,15 +66,13 @@ One Identity Custom Filtering/
   configuration/
     CustomFilterOptions.json   voorbeeldconfiguratie, geen runtimebron
   database/
-    Set-FilterOperator.sql
-    Replace-CustomFilterOptions.sql
-    backups/                   lokale back-ups; uitgesloten van Git
+    readme.md                  handleiding voor handmatige schema-uitbreiding en configuratie
   bin/ en obj/                 buildoutput
 ```
 
 De assembly heeft moduleaanduiding `CCC` in `Properties/PluginAssemblyInfo.cs`. `CustomFilterProvider` implementeert `IApiProviderFor<PortalApiProject>` en `IApiProvider`, waardoor de code bij het Portal API-project hoort. De productiecode gebruikt namespace `CCC.CompositionApi.CustomFiltering`.
 
-De JSON- en SQL-bestanden worden niet automatisch door de plugin uitgevoerd of ingelezen. Ook de eventueel aanwezige lege mappen `Custom Filtering` en `Resources` vormen geen configuratiebron.
+Het JSON-voorbeeldbestand wordt niet automatisch door de plugin ingelezen. De map `database` bevat alleen instructies voor handmatige inrichting. Ook de eventueel aanwezige lege mappen `Custom Filtering` en `Resources` vormen geen configuratiebron.
 
 ## 3. Architectuur en verantwoordelijkheden
 
@@ -678,11 +676,9 @@ Leesrechten op de benodigde kolommen moeten ook toereikend zijn. Gewone fouten i
 | Bestand | Doel en gedrag |
 | --- | --- |
 | [CustomFilterOptions.json](configuration/CustomFilterOptions.json) | Voorbeeld met zes opties: `myRequests`, `requestedByMe`, `myProducts`, `myTeamsProducts`, `myPendingRequests`, `myExpiringProducts`. Bevat `Operator: "OR"`. Wijzigen van dit bestand verandert de runtime niet. |
-| [Set-FilterOperator.sql](database/Set-FilterOperator.sql) | Wijzigt de operator en bewaart de opties. Vereist een expliciete `@ExpectedDatabase` en `@Uid` voor de eigen omgeving. Standaard preview met `@Apply = 0`; `@Apply = 1` schrijft. Controleer de doel-UID. |
-| [Replace-CustomFilterOptions.sql](database/Replace-CustomFilterOptions.sql) | Historisch vervangscript voor zes opties in arrayformaat. Controleert database, doelrecord en oorspronkelijke hash en test voorwaarden met voorbeeldidentiteiten. Staat standaard op preview (`@Apply = 0`); schrijven vereist ook de gecontroleerde `@OriginalHash`. Geen generiek migratiescript. |
-| `database/backups/CCC_CustomFilters.before-options-replacement.json` | Voorbeeldlocatie voor lokale back-ups, uitgesloten van deze repository en geen runtimebron. |
+| [readme.md](database/readme.md) | Handmatige instructies voor het aanmaken van `CCC_CustomFilters`, de kolommen en rechten, en configuratierecords. Bevat een voorbeeld en verificatiestappen. Dit is het enige bestand in de map `database`. |
 
-Geen van deze scripts wordt automatisch door bouwen, starten of gewone regressietests uitgevoerd.
+Maak en onderhoud de uitbreiding via de One Identity-beheertools. De plugin maakt geen schemaobjecten aan en schrijft geen configuratie. Bewaar database-exports en back-ups buiten de broncoderepository.
 
 ## 12. Live toevoegen, wijzigen en verwijderen
 

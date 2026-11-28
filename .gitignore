@@ -5,9 +5,12 @@ obj/
 *.suo
 *.sln.docstates
 
-# Local data and vendor template retained outside the public source tree.
-database/backups/
+# Local vendor template retained outside the public source tree.
 Properties/AssemblyInfo.cs
+
+# Database setup is documented; keep local data and scripts out of source control.
+/database/*
+!/database/readme.md
 
 # Build artifacts, logs, credentials, and local settings.
 *.dll
